@@ -47,3 +47,27 @@ test('recovery skips a verified completion but resumes missing or uncertain rout
   assert.equal(plan('2026-11-30T04:00:00Z', { ...checkpoint, result: 'missing' }).action, 'resume_incomplete');
   assert.equal(plan('2026-11-30T04:00:00Z', { ...uncertain, leaseUntil: '2026-11-30T04:05:00Z' }).action, 'run_in_progress');
 });
+
+test('a delayed Monday dispatch starts or resumes work without losing the cutoff or month-end dependency', () => {
+  const late = plan('2026-12-07T06:02:33.597Z', {periodEnd:'2026-11-29'});
+  assert.equal(late.action, 'start');
+  assert.equal(late.delayed, true);
+  assert.equal(late.periodStart, '2026-11-30');
+  assert.equal(late.periodEnd, '2026-12-06');
+  assert.deepEqual(late.requiredTgmMonths, ['2026-11']);
+  const cp = {periodEnd:'2026-12-06', result:'missing', leaseUntil:'2026-12-07T04:30:00Z'};
+  assert.equal(plan('2026-12-07T06:02:33Z', cp).action, 'resume_incomplete');
+  assert.equal(plan('2026-12-07T06:02:33Z', {...cp,leaseUntil:'2026-12-07T06:30:00Z'}).action, 'run_in_progress');
+  assert.equal(plan('2026-11-09T06:02:33Z').action, 'skip_public_holiday');
+  assert.equal(plan('2026-12-07T15:59:59Z', cp).action, 'resume_incomplete');
+  assert.equal(plan('2026-12-07T16:00:00Z', cp).action, 'not_due');
+});
+
+test('late retries retain exact-version completion and route deduplication gates', () => {
+  const cp = {periodEnd:'2026-11-29',result:'report',verified:true,financeSynced:true,
+    url:'https://venus.milolab.io/example-token/',sha256:'a'.repeat(64),version:'v1',
+    deliveries:{venus:{status:'sent',version:'v1',receiptPath:'private/a'},
+      fynn:{status:'sent',version:'v1',receiptPath:'private/b'}}};
+  assert.equal(plan('2026-11-30T10:00:00Z',cp).action,'already_completed');
+  assert.equal(plan('2026-11-30T10:00:00Z',{...cp,deliveries:{...cp.deliveries,fynn:{...cp.deliveries.fynn,version:'old'}}}).action,'resume_incomplete');
+});

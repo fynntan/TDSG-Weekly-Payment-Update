@@ -16,6 +16,16 @@ one hour after the primary run. Follow [WEEKLY_FLOW.md](WEEKLY_FLOW.md) and run
 it skips verified completed reports and never duplicates successful sends or an
 unchanged missing-items notice.
 
+The same automation also checks hourly from **1 pm through 6 pm** on Mondays as
+a fallback for delayed dispatch or interrupted work. The planner accepts any
+Monday execution at or after 11 am Singapore time; it must not discard a delayed
+heartbeat merely because the 11 am/noon hours have passed. It still skips public
+holidays, verified completed releases and active leases. Later checks send only a
+new report, changed missing items or a previously unsuccessful route. A late
+first attempt must perform intake and send the report or missing-items outcome.
+These fallback checks share the app scheduler and do not guarantee punctual
+dispatch. Keep the computer on and the app running for this local workflow.
+
 If the reporting week contains a month's last day, complete the separate
 [TGM monthly workflow](https://github.com/fynntan/TGM-Monthly-Payment-) first,
 including its HTML and reconciliation workbook, and include that month in the
@@ -122,6 +132,16 @@ operational locations; they need not exist locally on another machine.
 - Bank statements: `Cash & Bank Records\Bank Statement\YYYY\[bank/account]` beneath the TDSG root.
 - Recent bank and cash records: `Daily Bank\YYYY\YYYYMMDD` beneath the TDSG root, plus `Cash & Bank Records\Petty Cash`.
 - The authorized Venus mailbox: search relevant China PRF and Rouge payment-on-behalf correspondence, approval replies, invoices, receipts, and remittance attachments. Inspect the attachment contents; a request-labelled file may contain a bank-submission screen instead of the actual PRF. Save the message reference and attachment provenance privately. An expired mail session is an access issue, not evidence that a document does not exist.
+
+For Outlook intake, prefer the existing approved Venus read-only Graph connection
+only after verifying its account, allowed scopes and a bounded own-mailbox GET in
+the current execution context. Limit it to profile, messages, folders and relevant
+attachments; do not use mailbox access as permission to read SharePoint, other
+mailboxes, send mail or change mail state. Keep connection configuration and
+verification evidence private. If scoped Graph access cannot be verified, retain
+the approved signed-in Outlook and Finance/OneDrive source route and record the
+specific access blocker. Do not widen permissions or initiate credential changes
+as part of report intake. Follow [WEEKLY_FLOW.md](WEEKLY_FLOW.md) for browser cleanup.
 
 For each report week:
 

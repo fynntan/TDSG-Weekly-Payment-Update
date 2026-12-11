@@ -5,6 +5,11 @@ The same app automation wakes again at noon, one hour later, for recovery. Both
 occurrences use the same report period, checkpoint, source cache and send receipts.
 Skip both occurrences on Singapore public-holiday Mondays. The app owns the
 scheduler; GitHub Actions validates source changes and does not run this job.
+The same automation checks again hourly from 1 pm through 6 pm on Monday.
+These are recovery opportunities, not separate reports or repeated notifications.
+The planner permits late dispatch throughout Monday after 11 am. It does not
+permit Tuesday execution or an early Monday start. Scheduler delays are not
+evidence of missing financial documents.
 
 ## Before either occurrence
 
@@ -15,6 +20,10 @@ scheduler; GitHub Actions validates source changes and does not run this job.
    contains only one illustrative date. Never use it as the full calendar.
 2. Run `npm run flow:plan`. A missing or wrong-year calendar blocks eligibility
    until verified; do not assume an unknown day is a working day.
+   A delayed first occurrence with no current-period checkpoint must still run
+   full intake and send the first report-or-missing-items outcome. Recovery's
+   quiet/unchanged rule applies only after an outcome has actually been recorded
+   for this period; last week's receipt cannot suppress this week's notice.
 3. Stop for `not_due`, `skip_public_holiday`, `already_completed` or
    `run_in_progress`. A recovery must not restart a completed report or duplicate
    its notification. For `start` or `resume_incomplete`, inspect the saved work and
@@ -29,6 +38,37 @@ scheduler; GitHub Actions validates source changes and does not run this job.
 Follow README.md's full intake, reconciliation, HTML, workbook, Finance-sync and
 publication flow. Reuse verified unchanged sources, and refresh missing or changed
 items. Retain the stated cutoff even when records arrive later.
+
+### Outlook intake and Chrome cleanup
+
+Use the existing approved read-only Venus Graph connection for relevant Outlook
+searches, message reads and attachment retrieval when its account, scopes and a
+bounded own-mailbox GET have been verified in the current execution context.
+Record verification and message/attachment provenance under ignored `output/`
+and source copies under `input/`. Never log credentials. Mailbox Graph access does
+not authorize SharePoint endpoints, other mailboxes, sending or mailbox changes.
+Do not run a period-specific intake script unchanged for another reporting week;
+use the planner's period and preserve the Sunday cutoff, including Singapore-time
+Rouge confirmations and later-arriving evidence of earlier completed payments.
+
+If Graph access is expired, denied, unavailable or not verified, preserve the
+approved signed-in Outlook and Finance/OneDrive source route. Report the exact
+access limitation separately from missing payment evidence. Do not request wider
+scopes or change credentials to complete intake. Maintenance checks may use a
+dry run instead of reading live mail; a dry run does not establish Graph access.
+
+For Chrome, reuse a relevant existing signed-in tab. Record which tabs/windows
+were already open and track every task-created tab, pop-up and document preview.
+Close each task-owned tab/window as soon as its work is complete and verify that
+it is gone. Check again on completion, pause or failure. Preserve pre-existing
+tabs, other tasks' tabs and signed-in sessions. Keep task-owned tabs open only
+while needed for an upload, download, unsaved change, user handoff or an explicit
+request to see the page; report what remains open and why. A preview opened in a
+pre-existing tab does not make that whole tab task-owned.
+
+These access and cleanup rules do not change the Monday 11 am schedule, noon and
+hourly recovery cadence, report cutoff, month-end dependency or existing delivery
+routes. Workflow maintenance must not run a production report or send notices.
 
 ### Month-end dependency: run TGM before publishing
 

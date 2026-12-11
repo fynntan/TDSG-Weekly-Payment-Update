@@ -9,7 +9,9 @@ export function weeklyRunPlan({ now = new Date().toISOString(), calendar, checkp
   const date = singaporeDate(now);
   const local = new Date(`${date}T00:00:00Z`);
   const hour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Singapore', hour: '2-digit', hourCycle: 'h23' }).format(new Date(now)));
-  if (local.getUTCDay() !== 1 || ![11, 12].includes(hour)) return { action: 'not_due' };
+  // The app may dispatch a scheduled heartbeat late. 11am is the earliest
+  // eligible start, not a deadline after which the whole week's work is lost.
+  if (local.getUTCDay() !== 1 || hour < 11) return { action: 'not_due' };
   // Unknown calendar is a blocker, never silently treated as a working day.
   if (calendar?.year !== local.getUTCFullYear() || !Array.isArray(calendar.holidays)
       || !/^https:\/\/(?:www\.)?mom\.gov\.sg\//.test(calendar.source || '')) {
@@ -20,7 +22,8 @@ export function weeklyRunPlan({ now = new Date().toISOString(), calendar, checkp
   const start = new Date(end); start.setUTCDate(start.getUTCDate() - 6);
   const periodEnd = end.toISOString().slice(0, 10), periodStart = start.toISOString().slice(0, 10);
   const monthlyRequirements = requiredTgmMonths(periodStart, periodEnd, checkpoint.requiredTgmMonths || [], checkpoint.periodEnd);
-  const context = { date, phase: hour === 11 ? 'primary' : 'recovery', periodStart, periodEnd, week: isoWeekNumber(end),
+  const context = { date, phase: hour === 11 ? 'primary' : 'recovery', delayed: hour > 12,
+    periodStart, periodEnd, week: isoWeekNumber(end),
     requiredTgmMonths: monthlyRequirements, runTgmBeforePublication: monthlyRequirements.length > 0 };
   const current = checkpoint.periodEnd === periodEnd;
   // Both routes must have durable, exact-version send evidence. A provider's

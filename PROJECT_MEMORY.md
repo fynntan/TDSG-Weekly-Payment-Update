@@ -1,6 +1,37 @@
 # TDSG Weekly Payment Update — Project Memory
 
-Last updated: 2026-11-27 (Asia/Singapore)
+Last updated: 2026-12-11 (Asia/Singapore)
+
+## 11 December 2026 — Outlook access and browser maintenance
+
+Follow WEEKLY_FLOW.md's Outlook intake and Chrome cleanup rules. Prefer the
+existing approved read-only Venus Graph connection only after scoped verification
+in the current execution context; otherwise retain signed-in Outlook and the
+approved Finance/OneDrive sources and record the access limitation. Historical
+mail intake success does not establish current access. Track and close task-owned
+tabs and previews, preserving pre-existing tabs and active work. This maintenance
+does not change reporting periods, recovery cadence or delivery destinations.
+
+The existing read-only Graph connection was verified on 11 December: allowed
+scopes, own-account identity and a bounded own-mailbox GET all passed using the
+existing unexpired credential. No refresh, credential write or permission change
+was performed. Verification evidence remains private under `output/`.
+
+## Delayed Monday dispatch recovery — 7 December 2026
+
+Today's 11am heartbeat was not dispatched until 14:02 SGT. The old planner
+accepted only hours 11 and 12, returned `not_due`, and prevented all report work.
+This rejection is a confirmed workflow defect; the app's internal reason for
+delaying dispatch is not established by available logs. Do not claim missing
+financial sources or an asleep computer caused this incident without evidence.
+The planner now accepts Monday starts at or after 11am, retaining holiday,
+cutoff, month-end, exact-version delivery and active-lease checks. The existing
+automation retains 11am/noon and adds hourly 1–6pm recovery opportunities. A late
+first attempt must perform intake and deliver this week's first outcome, rather
+than treating last week's notice as this week's receipt. Later unchanged notices
+remain deduplicated. Scheduler fallbacks do not guarantee punctual dispatch; this
+local workflow requires the computer on and the app running. Private incident and
+persisted schedule evidence are under `output/weekly-flow/late-*`.
 
 ## Next-build handoff — 20 November 2026
 
